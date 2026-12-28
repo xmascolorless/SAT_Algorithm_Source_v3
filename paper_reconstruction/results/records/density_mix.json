@@ -1,0 +1,68 @@
+{
+  "sets": {
+    "test": {
+      "n_images": 14,
+      "total_gt": 3244,
+      "median_gt_per_image": 163.0,
+      "dense_quartile_n": 3,
+      "dense_gt_values": [
+        837,
+        667,
+        544
+      ],
+      "dense_gt_share": 0.6313,
+      "dense_delta_tile_minus_direct": 0.0186,
+      "sparse_gt_values": [
+        44,
+        37,
+        34
+      ],
+      "sparse_delta_tile_minus_direct": -0.17,
+      "pooled_delta": -0.0104,
+      "macro_delta": -0.058
+    },
+    "val": {
+      "n_images": 21,
+      "total_gt": 3272,
+      "median_gt_per_image": 100.0,
+      "dense_quartile_n": 5,
+      "dense_gt_values": [
+        550,
+        536,
+        505,
+        157,
+        150
+      ],
+      "dense_gt_share": 0.5801,
+      "dense_delta_tile_minus_direct": -0.0245,
+      "sparse_gt_values": [
+        66,
+        30,
+        26,
+        23,
+        21
+      ],
+      "sparse_delta_tile_minus_direct": -0.211,
+      "pooled_delta": -0.0405,
+      "macro_delta": -0.0904
+    }
+  },
+  "nms_dense_delta": {
+    "0.45": {
+      "dense_delta_tile_minus_direct": 0.0186,
+      "pooled": 0.858,
+      "macro": 0.8194
+    },
+    "0.60": {
+      "dense_delta_tile_minus_direct": 0.0016,
+      "pooled": 0.8386,
+      "macro": 0.8
+    },
+    "0.70": {
+      "dense_delta_tile_minus_direct": -0.0209,
+      "pooled": 0.8136,
+      "macro": 0.7741
+    }
+  },
+  "note": "test 最密档更密（544–837 框/图）且切片略胜；val 最密档仅 505–550 框/图、切片打平，说明'密集档切片略胜'对数据集构成敏感，且随 NMS 阈值升高而消失。"
+}

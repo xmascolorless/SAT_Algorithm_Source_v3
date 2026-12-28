@@ -1,0 +1,18 @@
+{
+ "paths": {
+  "dataset": "./minneapple_yolo",
+  "work": "./minneapple_run"
+ },
+ "arms": [
+  {"name": "whole640",  "mode": "whole", "imgsz": 640,  "seeds": [42, 123, 2024], "batch": 16},
+  {"name": "whole1024", "mode": "whole", "imgsz": 1024, "seeds": [42, 123, 2024], "batch": 8},
+  {"name": "whole1280", "mode": "whole", "imgsz": 1280, "seeds": [42, 123, 2024], "batch": 4},
+  {"name": "whole1536", "mode": "whole", "imgsz": 1536, "seeds": [42, 123, 2024], "batch": 2},
+  {"name": "whole2048", "mode": "whole", "imgsz": 2048, "seeds": [42, 123, 2024], "batch": 2},
+  {"name": "tile768",   "mode": "tile",  "imgsz": 768,  "seeds": [42, 123, 2024], "batch": 8},
+  {"name": "tile1024",  "mode": "tile",  "imgsz": 1024, "seeds": [42, 123, 2024], "batch": 4}
+ ],
+ "train": {"steps": 6000, "overlap": 0.25, "weights": "yolov8n.pt", "patience": "epochs"},
+ "threshold": {"low": 0.05, "high": 0.95, "step": 0.05},
+ "dup": {"hash_size": 16, "max_hamming": 6}
+}

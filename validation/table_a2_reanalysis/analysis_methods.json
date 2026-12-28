@@ -1,0 +1,49 @@
+{
+  "analysis": "Goji close-range out-of-fold count analysis for Appendix Table A2.",
+  "scope": {
+    "dataset": "Goji close-range out-of-fold pool",
+    "images": 115,
+    "folds": 5,
+    "estimand": "Conditional on the five fitted fold models."
+  },
+  "inputs": {
+    "whole": "input/goji_oof_counts_whole2048.csv",
+    "tiled": "input/goji_oof_counts_tile1024.csv",
+    "near_duplicate_components": "input/near_dup_clusters.json",
+    "fold_roster": "input/folds_goji_close_v1.json"
+  },
+  "validation": {
+    "required_columns": ["image", "gt", "pred", "fold", "threshold"],
+    "whole_and_tiled_image_rosters_must_match": true,
+    "whole_and_tiled_gt_and_fold_must_match": true,
+    "image_ids_must_be_unique_within_route": true,
+    "every_mult-image_component_must_be_within_one_oof_fold": true,
+    "OOF_roster_must_equal_union_of_five_frozen_outer_test_folds": true
+  },
+  "point_estimates": {
+    "regression": "Ordinary least squares of predicted image count y on annotated count x, pooling all 115 out-of-fold images: slope = sum((x-mean(x))*(y-mean(y))) / sum((x-mean(x))^2); intercept = mean(y) - slope*mean(x).",
+    "quartiles": {
+      "Q1": "GT <= 69",
+      "Q2": "70 <= GT <= 149",
+      "Q3": "150 <= GT <= 268",
+      "Q4": "GT >= 269"
+    },
+    "pooled_signed_bias_percent": "100 * sum(pred - GT) / sum(GT) within each fixed GT quartile."
+  },
+  "conditional_cluster_bootstrap": {
+    "replicates": 10000,
+    "seed": 20261223,
+    "bit_generator": "NumPy PCG64",
+    "draw_unit": "near-duplicate connected component; every unclustered image is a singleton component",
+    "sampling": "For each replicate and each outer fold in ascending order, sample with replacement the same number of component units as observed in that fold. Keep all rows of each sampled component together; repeated draws duplicate the complete component. Combine the five resampled folds.",
+    "pairing": "Use the identical sampled units for whole-image and tiled routes in each replicate.",
+    "interval": "Two-sided 95% percentile interval using NumPy percentile method='linear' (2.5th and 97.5th percentiles).",
+    "regression_each_replicate": "Recalculate pooled OLS slope and intercept on the resampled rows.",
+    "quartile_each_replicate": "Within each fixed GT quartile, recalculate pooled signed bias percent on the resampled rows. Quartile boundaries are not re-estimated in bootstrap samples."
+  },
+  "output": {
+    "summary_csv": "output/table_a2_recomputed.csv",
+    "replicates_csv": "output/bootstrap_replicates.csv",
+    "summary_json": "output/table_a2_summary.json"
+  }
+}

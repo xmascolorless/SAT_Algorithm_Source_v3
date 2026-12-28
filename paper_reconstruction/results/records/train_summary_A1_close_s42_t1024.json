@@ -1,0 +1,11 @@
+{
+  "arm": "A1",
+  "cls": "close",
+  "seed": 42,
+  "imgsz": 1024,
+  "epochs": 38,
+  "n_train_samples": 634,
+  "base_steps": 1500,
+  "yaml": "work_scalealign\\data_close_A1.yaml",
+  "run_dir": "runs_scalealign\\A1_close_s42_t1024"
+}

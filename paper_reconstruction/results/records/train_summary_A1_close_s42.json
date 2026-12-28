@@ -1,0 +1,9 @@
+{
+  "arm": "A1",
+  "cls": "close",
+  "imgsz": 768,
+  "epochs": 38,
+  "n_train_samples": 636,
+  "seed": 42,
+  "run_dir": "runs_scalealign\\A1_close_s42"
+}

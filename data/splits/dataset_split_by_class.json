@@ -1,0 +1,399 @@
+{
+ "generated": "2026-10-07",
+ "meta": {
+  "seed": 42,
+  "ratio": [
+   0.7,
+   0.18,
+   0.12
+  ],
+  "n_images": 160,
+  "classes": {
+   "close(近景)": 115,
+   "wide(广景)": 45
+  },
+  "unit_definition": "近景: 102单图+3个簇类内片段(7/5/1张)=105单元; 广景: 21单图+3个簇类内片段(16/5/3张)=24单元",
+  "cluster_policy": "3个近重复簇均跨类; 类内片段整簇不拆分(同一片段全部进同一split); 跨类片段分属两个独立数据集, 互不进入对方train/val/test",
+  "forced": {
+   "wide#frag#c0": "train — 簇1广景片段16张占广景总量35.6%, 进val/test会使该split远超12%上限"
+  },
+  "dual_caliber": "total_boxes=全量GT框; boxes_ge45px=边长min(wn*W,hn*H)>=45px子集; W/H取scope_stats_result.json",
+  "stratification": "分辨率(std/nonstd, 方向无关)×框数分桶(<50/50-199/200-499/500-999/>=1000); 簇片段按多数分辨率+均值框数归类; 分层内seed=42洗牌, 按剩余需求贪心分配",
+  "note": "边长仅为远处/虚果的代理指标, 近景图中真实清晰小果亦计入<45px; 双口径并列报告见各split的total_boxes与boxes_ge45px"
+ },
+ "close": {
+  "n_images": 115,
+  "n_units": 105,
+  "targets": {
+   "train": 80,
+   "val": 21,
+   "test": 14
+  },
+  "actual": {
+   "train": 80,
+   "val": 21,
+   "test": 14
+  },
+  "deviation": {
+   "train": 0,
+   "val": 0,
+   "test": 0
+  },
+  "train": {
+   "n_units": 70,
+   "n_images": 80,
+   "images": [
+    "2fcb8beb2eb78d33be519b23af2ff51e",
+    "4e970e922423e981fac7735d843cf81c",
+    "7eb7dc4b0a480d1693695a5042575337",
+    "7fff453facfee865e13ca0557ce98244",
+    "8f209198d56c6e148e14eaa8fe8d1b4a",
+    "IMG_2817",
+    "IMG_2819",
+    "IMG_2820",
+    "IMG_2822",
+    "IMG_2825",
+    "IMG_2826",
+    "IMG_2831",
+    "IMG_2837",
+    "IMG_2847",
+    "IMG_2848",
+    "IMG_2849",
+    "IMG_2850",
+    "IMG_2851",
+    "IMG_2854",
+    "IMG_2859",
+    "IMG_2860",
+    "IMG_2861",
+    "IMG_2862",
+    "IMG_2864",
+    "IMG_2865",
+    "IMG_2866",
+    "IMG_2867",
+    "IMG_2876",
+    "IMG_2877",
+    "IMG_2878",
+    "IMG_2879",
+    "IMG_2881",
+    "IMG_2882",
+    "IMG_2945",
+    "IMG_2947",
+    "IMG_2950",
+    "IMG_2953",
+    "IMG_2954",
+    "IMG_2955",
+    "IMG_2956",
+    "IMG_2957",
+    "IMG_2958",
+    "IMG_2962",
+    "IMG_2963",
+    "IMG_2968",
+    "IMG_2983",
+    "IMG_2984",
+    "IMG_2986",
+    "IMG_2987",
+    "IMG_2988",
+    "IMG_2990",
+    "IMG_2991",
+    "IMG_2992",
+    "IMG_2993",
+    "IMG_3002",
+    "IMG_3003",
+    "IMG_3004",
+    "IMG_3006",
+    "IMG_3007",
+    "IMG_3012",
+    "IMG_3014",
+    "IMG_3015",
+    "IMG_3017",
+    "IMG_3019",
+    "IMG_3049",
+    "IMG_3050",
+    "IMG_3051",
+    "IMG_3053",
+    "IMG_3054",
+    "IMG_3055",
+    "IMG_3056",
+    "IMG_3064",
+    "IMG_3065",
+    "IMG_3134",
+    "IMG_3137",
+    "IMG_3143",
+    "IMG_3146",
+    "IMG_3149",
+    "IMG_3150",
+    "IMG_3151"
+   ],
+   "total_boxes": 15110,
+   "boxes_ge45px": 12302,
+   "boxes_lt45px": 2808,
+   "pct_ge45": 81.4,
+   "std": 75,
+   "nonstd": 5,
+   "cluster_fragments": [
+    {
+     "cluster": 0,
+     "images": [
+      "IMG_2826",
+      "IMG_2831",
+      "IMG_2877",
+      "IMG_3053",
+      "IMG_3065",
+      "IMG_3134",
+      "IMG_3150"
+     ]
+    },
+    {
+     "cluster": 1,
+     "images": [
+      "IMG_2837",
+      "IMG_2851",
+      "IMG_2859",
+      "IMG_2865",
+      "IMG_2962"
+     ]
+    },
+    {
+     "cluster": 2,
+     "images": [
+      "IMG_2848"
+     ]
+    }
+   ]
+  },
+  "val": {
+   "n_units": 21,
+   "n_images": 21,
+   "images": [
+    "IMG_2823",
+    "IMG_2824",
+    "IMG_2834",
+    "IMG_2863",
+    "IMG_2870",
+    "IMG_2871",
+    "IMG_2872",
+    "IMG_2959",
+    "IMG_2960",
+    "IMG_2961",
+    "IMG_2985",
+    "IMG_3001",
+    "IMG_3009",
+    "IMG_3010",
+    "IMG_3011",
+    "IMG_3013",
+    "IMG_3018",
+    "IMG_3066",
+    "IMG_3136",
+    "IMG_3145",
+    "IMG_3147"
+   ],
+   "total_boxes": 3272,
+   "boxes_ge45px": 2606,
+   "boxes_lt45px": 666,
+   "pct_ge45": 79.6,
+   "std": 21,
+   "nonstd": 0,
+   "cluster_fragments": []
+  },
+  "test": {
+   "n_units": 14,
+   "n_images": 14,
+   "images": [
+    "IMG_2818",
+    "IMG_2835",
+    "IMG_2836",
+    "IMG_2853",
+    "IMG_2880",
+    "IMG_2949",
+    "IMG_2967",
+    "IMG_2981",
+    "IMG_2989",
+    "IMG_3008",
+    "IMG_3016",
+    "IMG_3052",
+    "IMG_3144",
+    "IMG_3148"
+   ],
+   "total_boxes": 3244,
+   "boxes_ge45px": 1853,
+   "boxes_lt45px": 1391,
+   "pct_ge45": 57.1,
+   "std": 14,
+   "nonstd": 0,
+   "cluster_fragments": []
+  }
+ },
+ "wide": {
+  "n_images": 45,
+  "n_units": 24,
+  "targets": {
+   "train": 32,
+   "val": 8,
+   "test": 5
+  },
+  "actual": {
+   "train": 34,
+   "val": 6,
+   "test": 5
+  },
+  "deviation": {
+   "train": 2,
+   "val": -2,
+   "test": 0
+  },
+  "train": {
+   "n_units": 15,
+   "n_images": 34,
+   "images": [
+    "IMG_2821",
+    "IMG_2833",
+    "IMG_2840",
+    "IMG_2869",
+    "IMG_2874",
+    "IMG_2875",
+    "IMG_2883",
+    "IMG_2884",
+    "IMG_3000",
+    "IMG_3031",
+    "IMG_3032",
+    "IMG_3035",
+    "IMG_3036",
+    "IMG_3037",
+    "IMG_3038",
+    "IMG_3039",
+    "IMG_3040",
+    "IMG_3057",
+    "IMG_3058",
+    "IMG_3059",
+    "IMG_3060",
+    "IMG_3062",
+    "IMG_3063",
+    "IMG_3068",
+    "IMG_3069",
+    "IMG_3070",
+    "IMG_3085",
+    "IMG_3086",
+    "IMG_3130",
+    "IMG_3131",
+    "IMG_3132",
+    "IMG_3133",
+    "IMG_3135",
+    "IMG_3138"
+   ],
+   "total_boxes": 37352,
+   "boxes_ge45px": 829,
+   "boxes_lt45px": 36523,
+   "pct_ge45": 2.2,
+   "std": 8,
+   "nonstd": 26,
+   "cluster_fragments": [
+    {
+     "cluster": 0,
+     "images": [
+      "IMG_2833",
+      "IMG_2840",
+      "IMG_2869",
+      "IMG_2884",
+      "IMG_3031",
+      "IMG_3032",
+      "IMG_3035",
+      "IMG_3039",
+      "IMG_3057",
+      "IMG_3070",
+      "IMG_3085",
+      "IMG_3086",
+      "IMG_3130",
+      "IMG_3131",
+      "IMG_3135",
+      "IMG_3138"
+     ]
+    },
+    {
+     "cluster": 1,
+     "images": [
+      "IMG_2821",
+      "IMG_2875",
+      "IMG_2883",
+      "IMG_3132",
+      "IMG_3133"
+     ]
+    }
+   ]
+  },
+  "val": {
+   "n_units": 6,
+   "n_images": 6,
+   "images": [
+    "IMG_2816",
+    "IMG_2852",
+    "IMG_2873",
+    "IMG_3033",
+    "IMG_3034",
+    "IMG_3061"
+   ],
+   "total_boxes": 6911,
+   "boxes_ge45px": 224,
+   "boxes_lt45px": 6687,
+   "pct_ge45": 3.2,
+   "std": 1,
+   "nonstd": 5,
+   "cluster_fragments": []
+  },
+  "test": {
+   "n_units": 3,
+   "n_images": 5,
+   "images": [
+    "IMG_2842",
+    "IMG_2843",
+    "IMG_2844",
+    "IMG_2868",
+    "IMG_3043"
+   ],
+   "total_boxes": 3675,
+   "boxes_ge45px": 466,
+   "boxes_lt45px": 3209,
+   "pct_ge45": 12.7,
+   "std": 4,
+   "nonstd": 1,
+   "cluster_fragments": [
+    {
+     "cluster": 2,
+     "images": [
+      "IMG_2842",
+      "IMG_2843",
+      "IMG_2844"
+     ]
+    }
+   ]
+  }
+ },
+ "verification": {
+  "coverage_160": true,
+  "no_dup": true,
+  "cluster_fragments_intact": true,
+  "close_total_boxes": 21626,
+  "wide_total_boxes": 47938
+ },
+ "migration_vs_old_split": {
+  "close": {
+   "test->test": 3,
+   "test->train": 7,
+   "test->val": 4,
+   "train->test": 7,
+   "train->train": 62,
+   "train->val": 13,
+   "val->test": 4,
+   "val->train": 11,
+   "val->val": 4
+  },
+  "wide": {
+   "test->train": 2,
+   "test->val": 1,
+   "train->test": 5,
+   "train->train": 30,
+   "train->val": 4,
+   "val->train": 2,
+   "val->val": 1
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "device": "cuda:0",
+  "arms": {
+    "whole2048": {
+      "0.25": {
+        "n_cand": 2758.0,
+        "n_det": 330.5,
+        "n_det_tiles_sum": 330.5,
+        "t_fwd": 0.0109,
+        "t_nms": 0.1783,
+        "t_merge": 0.0,
+        "post_s": 0.1783,
+        "nms_share_pct": 94.2
+      },
+      "0.5": {
+        "n_cand": 2019.0,
+        "n_det": 280.0,
+        "n_det_tiles_sum": 280.0,
+        "t_fwd": 0.011,
+        "t_nms": 0.1338,
+        "t_merge": 0.0,
+        "post_s": 0.1338,
+        "nms_share_pct": 92.4
+      }
+    },
+    "tiled768": {
+      "0.25": {
+        "n_cand": 3393.5,
+        "n_det": 353.0,
+        "n_det_tiles_sum": 566.5,
+        "t_fwd": 0.259,
+        "t_nms": 0.0478,
+        "t_merge": 0.0004,
+        "post_s": 0.0482,
+        "nms_share_pct": 15.7
+      },
+      "0.5": {
+        "n_cand": 2399.5,
+        "n_det": 184.5,
+        "n_det_tiles_sum": 302.5,
+        "t_fwd": 0.2582,
+        "t_nms": 0.0446,
+        "t_merge": 0.0002,
+        "post_s": 0.0448,
+        "nms_share_pct": 14.8
+      }
+    },
+    "tiled1024": {
+      "0.25": {
+        "n_cand": 4466.0,
+        "n_det": 354.0,
+        "n_det_tiles_sum": 612.0,
+        "t_fwd": 0.1589,
+        "t_nms": 0.0303,
+        "t_merge": 0.0005,
+        "post_s": 0.0308,
+        "nms_share_pct": 16.2
+      },
+      "0.5": {
+        "n_cand": 2167.5,
+        "n_det": 181.5,
+        "n_det_tiles_sum": 399.0,
+        "t_fwd": 0.1561,
+        "t_nms": 0.0282,
+        "t_merge": 0.0002,
+        "post_s": 0.028399999999999998,
+        "nms_share_pct": 15.4
+      }
+    }
+  },
+  "per_image_whole2048_conf025": [
+    {
+      "image": "2fcb8beb2eb78d33be519b23af2ff51e.jpg",
+      "n_cand": 231,
+      "n_det": 27,
+      "t_fwd": 0.011,
+      "t_nms": 0.0176
+    },
+    {
+      "image": "IMG_2866.jpg",
+      "n_cand": 3289,
+      "n_det": 391,
+      "t_fwd": 0.0111,
+      "t_nms": 0.1783
+    },
+    {
+      "image": "IMG_2870.jpg",
+      "n_cand": 4855,
+      "n_det": 582,
+      "t_fwd": 0.0112,
+      "t_nms": 0.2627
+    },
+    {
+      "image": "IMG_3049.jpg",
+      "n_cand": 2227,
+      "n_det": 270,
+      "t_fwd": 0.0107,
+      "t_nms": 0.1226
+    },
+    {
+      "image": "IMG_3061.jpg",
+      "n_cand": 4386,
+      "n_det": 1237,
+      "t_fwd": 0.0109,
+      "t_nms": 0.5292
+    },
+    {
+      "image": "IMG_3151.jpg",
+      "n_cand": 1122,
+      "n_det": 129,
+      "t_fwd": 0.0107,
+      "t_nms": 0.0586
+    }
+  ]
+}

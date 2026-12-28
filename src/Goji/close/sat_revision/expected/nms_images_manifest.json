@@ -1,0 +1,11 @@
+{
+  "scope": "Six fixed frames used for the NMS timing comparison; they are not an accuracy test set.",
+  "images": [
+    {"file": "2fcb8beb2eb78d33be519b23af2ff51e.jpg", "sha256": "48c744e0d91d25f9234bad50ab679728431002c4a0320f252e877da576124715"},
+    {"file": "IMG_2866.jpg", "sha256": "289ecc732d3bab40d3c66ba2b9db33e5b1e808e0ffe8f54f2c8256082c9f81db"},
+    {"file": "IMG_2870.jpg", "sha256": "02da0a2e1e79341aa3755672798f675dafff9990bd098f49998173f5a052903e"},
+    {"file": "IMG_3049.jpg", "sha256": "e80b8f373c52283accf93250dfe7db9976095941ea47590fcbd56b415ce7c6c0"},
+    {"file": "IMG_3061.jpg", "sha256": "90508d015a6e535fb71c868f18bc4cf9806218b894406ac44e9d9d963d20ef6c"},
+    {"file": "IMG_3151.jpg", "sha256": "bceed5f19015f46ffbdb19de53e0a99136937e9026215bae790db657d3f78803"}
+  ]
+}

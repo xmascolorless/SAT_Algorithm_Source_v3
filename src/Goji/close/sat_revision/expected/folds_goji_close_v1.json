@@ -1,0 +1,94 @@
+{
+  "analysis": "Five-fold grouped cross-validation for close-range Goji images.",
+  "source_dataset": "Mendeley Data v769gwmvdw, version 2; class=close",
+  "grouping_rule": "Near-duplicate connected components from near_dup_clusters.json remain intact; every other close-range image is its own group.",
+  "fold_rule": "Five fixed outer grouped test folds of 23 images. For each outer fold, the validation set is a frozen 15% GroupShuffleSplit from the remaining 92 images (seed=42+fold number); all remaining images train. Exact membership is frozen below; validation and test are disjoint and no near-duplicate component crosses any partition.",
+  "folds": [
+    {
+      "fold": 1,
+      "validation": [
+        "7eb7dc4b0a480d1693695a5042575337", "IMG_2823", "IMG_2825", "IMG_2837",
+        "IMG_2851", "IMG_2854", "IMG_2859", "IMG_2865", "IMG_2866", "IMG_2872",
+        "IMG_2962", "IMG_2988", "IMG_3010", "IMG_3012", "IMG_3014", "IMG_3054",
+        "IMG_3136", "IMG_3147"
+      ],
+      "n_train": 74,
+      "n_validation": 18,
+      "n_test": 23,
+      "test": [
+        "7fff453facfee865e13ca0557ce98244", "IMG_2820", "IMG_2826", "IMG_2831", "IMG_2834",
+        "IMG_2850", "IMG_2862", "IMG_2864", "IMG_2877", "IMG_2968", "IMG_2986", "IMG_3003",
+        "IMG_3009", "IMG_3013", "IMG_3017", "IMG_3051", "IMG_3053", "IMG_3064", "IMG_3065",
+        "IMG_3134", "IMG_3144", "IMG_3149", "IMG_3150"
+      ]
+    },
+    {
+      "fold": 2,
+      "validation": [
+        "2fcb8beb2eb78d33be519b23af2ff51e", "4e970e922423e981fac7735d843cf81c",
+        "IMG_2817", "IMG_2834", "IMG_2847", "IMG_2866", "IMG_2945", "IMG_2954",
+        "IMG_2993", "IMG_3002", "IMG_3015", "IMG_3136", "IMG_3143"
+      ],
+      "n_train": 79,
+      "n_validation": 13,
+      "n_test": 23,
+      "test": [
+        "8f209198d56c6e148e14eaa8fe8d1b4a", "IMG_2822", "IMG_2824", "IMG_2835", "IMG_2837",
+        "IMG_2848", "IMG_2851", "IMG_2853", "IMG_2859", "IMG_2865", "IMG_2950", "IMG_2956",
+        "IMG_2962", "IMG_2981", "IMG_2987", "IMG_2992", "IMG_3004", "IMG_3010", "IMG_3018",
+        "IMG_3052", "IMG_3066", "IMG_3145", "IMG_3151"
+      ]
+    },
+    {
+      "fold": 3,
+      "validation": [
+        "IMG_2860", "IMG_2867", "IMG_2949", "IMG_2950", "IMG_2958", "IMG_2981",
+        "IMG_2985", "IMG_2986", "IMG_3002", "IMG_3008", "IMG_3143", "IMG_3149",
+        "IMG_3151"
+      ],
+      "n_train": 79,
+      "n_validation": 13,
+      "n_test": 23,
+      "test": [
+        "2fcb8beb2eb78d33be519b23af2ff51e", "IMG_2817", "IMG_2823", "IMG_2836", "IMG_2854",
+        "IMG_2863", "IMG_2870", "IMG_2876", "IMG_2880", "IMG_2945", "IMG_2953", "IMG_2957",
+        "IMG_2983", "IMG_2988", "IMG_2993", "IMG_3006", "IMG_3011", "IMG_3014", "IMG_3019",
+        "IMG_3054", "IMG_3056", "IMG_3136", "IMG_3146"
+      ]
+    },
+    {
+      "fold": 4,
+      "validation": [
+        "IMG_2822", "IMG_2837", "IMG_2848", "IMG_2851", "IMG_2854", "IMG_2859",
+        "IMG_2861", "IMG_2863", "IMG_2865", "IMG_2879", "IMG_2956", "IMG_2962",
+        "IMG_3010", "IMG_3011", "IMG_3054", "IMG_3144", "IMG_3145"
+      ],
+      "n_train": 75,
+      "n_validation": 17,
+      "n_test": 23,
+      "test": [
+        "4e970e922423e981fac7735d843cf81c", "IMG_2818", "IMG_2847", "IMG_2860", "IMG_2866",
+        "IMG_2871", "IMG_2878", "IMG_2881", "IMG_2947", "IMG_2954", "IMG_2958", "IMG_2960",
+        "IMG_2963", "IMG_2984", "IMG_2989", "IMG_3001", "IMG_3007", "IMG_3012", "IMG_3015",
+        "IMG_3049", "IMG_3055", "IMG_3137", "IMG_3147"
+      ]
+    },
+    {
+      "fold": 5,
+      "validation": [
+        "IMG_2822", "IMG_2823", "IMG_2834", "IMG_2866", "IMG_2870", "IMG_2950",
+        "IMG_2954", "IMG_2958", "IMG_2987", "IMG_2992", "IMG_3004", "IMG_3055",
+        "IMG_3145"
+      ],
+      "n_train": 79,
+      "n_validation": 13,
+      "n_test": 23,
+      "test": [
+        "7eb7dc4b0a480d1693695a5042575337", "IMG_2819", "IMG_2825", "IMG_2849", "IMG_2861",
+        "IMG_2867", "IMG_2872", "IMG_2879", "IMG_2882", "IMG_2949", "IMG_2955", "IMG_2959",
+        "IMG_2961", "IMG_2967", "IMG_2985", "IMG_2990", "IMG_2991", "IMG_3002", "IMG_3008",
+        "IMG_3016", "IMG_3050", "IMG_3143", "IMG_3148"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "test_images": 14,
+  "annotated_boxes": 3244,
+  "native_median_short_edge_px": 54.927936,
+  "whole_image": {
+    "640": 6.42432,
+    "1024": 10.278912,
+    "1280": 12.84864,
+    "1536": 15.418368,
+    "2048": 20.557824
+  },
+  "tiled_1024": {
+    "512": 27.463968,
+    "640": 34.32996,
+    "768": 41.195952000000005,
+    "1024": 54.927936,
+    "1280": 68.65992
+  },
+  "method": "EXIF-transposed dimensions; whole scale=imgsz/max(width,height), tiled scale=tile_imgsz/1024"
+}

@@ -1,0 +1,52 @@
+{
+ "threshold": "aHash_hamming<=6",
+ "n_pairs": 84,
+ "n_components": 126,
+ "n_multi_components": 3,
+ "n_images_in_multi": 37,
+ "clusters": [
+  [
+   "IMG_2826",
+   "IMG_2831",
+   "IMG_2833",
+   "IMG_2840",
+   "IMG_2869",
+   "IMG_2877",
+   "IMG_2884",
+   "IMG_3031",
+   "IMG_3032",
+   "IMG_3035",
+   "IMG_3039",
+   "IMG_3053",
+   "IMG_3057",
+   "IMG_3065",
+   "IMG_3070",
+   "IMG_3085",
+   "IMG_3086",
+   "IMG_3130",
+   "IMG_3131",
+   "IMG_3134",
+   "IMG_3135",
+   "IMG_3138",
+   "IMG_3150"
+  ],
+  [
+   "IMG_2821",
+   "IMG_2837",
+   "IMG_2851",
+   "IMG_2859",
+   "IMG_2865",
+   "IMG_2875",
+   "IMG_2883",
+   "IMG_2962",
+   "IMG_3132",
+   "IMG_3133"
+  ],
+  [
+   "IMG_2842",
+   "IMG_2843",
+   "IMG_2844",
+   "IMG_2848"
+  ]
+ ]
+}

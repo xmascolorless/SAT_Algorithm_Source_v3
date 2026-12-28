@@ -1,0 +1,19 @@
+{
+  "goji_grouped_cross_validation": {
+    "decision_margin_ap": 0.02,
+    "two_sided_95_t_critical_df4": 2.7764451051977987,
+    "interpretation": {
+      "whole_route_directional": "Mean paired difference >= +0.02 and the 95% t interval over five fold-level differences lies wholly above 0.",
+      "tile_route_directional": "Mean paired difference <= -0.02 and the 95% t interval over five fold-level differences lies wholly below 0.",
+      "within_margin": "The entire 95% interval lies in [-0.02,+0.02]; this is compatibility with the specified margin, not a formal equivalence claim.",
+      "otherwise": "Inconclusive; report fold values and interval without a route-superiority claim."
+    }
+  },
+  "nms_benchmark": {
+    "bootstrap": {
+      "repetitions": 10000,
+      "seed": 20261223,
+      "interval": "Two-sided 95% percentile interval for the median paired speed ratio over the six fixed timing frames."
+    }
+  }
+}
