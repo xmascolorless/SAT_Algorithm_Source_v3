@@ -1,15 +1,82 @@
 """Arrange the Mendeley v2 Goji images and labels using the released split."""
 
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp")
+EXPECTED_SOURCE_MANIFEST_SHA256 = (
+    "215ef2b773b50edff92584fa472268ed69a4554e31c0d1314702b136d264e8ad"
+)
 EXPECTED = {
     "close": {"train": 80, "val": 21, "test": 14},
     "wide": {"train": 34, "val": 6, "test": 5},
 }
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_source_manifest(source):
+    manifest_path = source / "MANIFEST_sha256.txt"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(
+            "The extracted Mendeley v2 dataset must include MANIFEST_sha256.txt."
+        )
+    manifest_hash = sha256_file(manifest_path)
+    if manifest_hash != EXPECTED_SOURCE_MANIFEST_SHA256:
+        raise ValueError(
+            "The source archive manifest is not the frozen Mendeley v2 manifest: "
+            f"expected {EXPECTED_SOURCE_MANIFEST_SHA256}, got {manifest_hash}."
+        )
+
+    verified = {}
+    for line_number, line in enumerate(
+        manifest_path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
+        if not line.strip():
+            continue
+        try:
+            expected_hash, raw_name = line.split("  ", 1)
+        except ValueError as exc:
+            raise ValueError(
+                f"Invalid SHA-256 manifest entry on line {line_number}."
+            ) from exc
+        relative_name = raw_name.strip().removeprefix("./")
+        relative_path = Path(relative_name)
+        if (
+            len(expected_hash) != 64
+            or any(character not in "0123456789abcdefABCDEF" for character in expected_hash)
+            or relative_path.is_absolute()
+            or ".." in relative_path.parts
+        ):
+            raise ValueError(
+                f"Unsafe or invalid SHA-256 manifest entry on line {line_number}."
+            )
+        file_path = (source / relative_path).resolve()
+        if source not in file_path.parents or not file_path.is_file():
+            raise FileNotFoundError(
+                f"Manifest file is missing or outside the dataset root: {relative_name}"
+            )
+        actual_hash = sha256_file(file_path)
+        if actual_hash.lower() != expected_hash.lower():
+            raise ValueError(
+                f"SHA-256 mismatch for {relative_name}: "
+                f"expected {expected_hash}, got {actual_hash}."
+            )
+        if relative_name in verified:
+            raise ValueError(f"Duplicate path in source manifest: {relative_name}")
+        verified[relative_name] = actual_hash
+    if not verified:
+        raise ValueError("The source SHA-256 manifest contains no file entries.")
+    return manifest_path, verified
 
 
 def stem(value):
@@ -50,7 +117,23 @@ def main():
     output = Path(args.output).expanduser().resolve()
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Output directory is not empty: {output}")
+    manifest_path, verified_manifest = verify_source_manifest(source)
+    official_split_path = source / "splits" / "dataset_split_by_class.json"
+    official_clusters_path = source / "splits" / "near_dup_clusters.json"
+    for required_path in (official_split_path, official_clusters_path):
+        relative_name = required_path.relative_to(source).as_posix()
+        if relative_name not in verified_manifest:
+            raise ValueError(
+                f"Required official dataset file is absent from the source manifest: "
+                f"{relative_name}"
+            )
     split = json.loads(split_path.read_text(encoding="utf-8"))
+    official_split = json.loads(official_split_path.read_text(encoding="utf-8"))
+    if split != official_split:
+        raise ValueError(
+            "The requested class-wise split does not match the split in the "
+            "Mendeley v2 archive."
+        )
     image_index = file_index(source / "images", IMAGE_EXTENSIONS)
     label_index = file_index(source / "labels", (".txt",))
     if len(image_index) != 160 or len(label_index) != 160:
@@ -91,6 +174,13 @@ def main():
     if len(seen) != 160 or set(image_index) != seen or set(label_index) != seen:
         raise ValueError(f"The split must cover the 160 image/label pairs; split={len(seen)}.")
     report["images"] = report["labels"] = len(seen)
+    report["source_manifest_sha256"] = sha256_file(manifest_path)
+    report["class_split_sha256"] = sha256_file(official_split_path)
+    report["near_duplicate_groups_sha256"] = sha256_file(official_clusters_path)
+    (output / "splits").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(manifest_path, output / "MANIFEST_sha256.txt")
+    shutil.copy2(official_split_path, output / "splits" / "dataset_split_by_class.json")
+    shutil.copy2(official_clusters_path, output / "splits" / "near_dup_clusters.json")
     (output / "split.json").write_text(json.dumps(split, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "preparation_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

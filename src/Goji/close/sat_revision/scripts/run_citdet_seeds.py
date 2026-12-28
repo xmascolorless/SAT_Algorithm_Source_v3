@@ -10,7 +10,7 @@ from pathlib import Path
 
 from common import (
     completion_signature, json_read, json_write, mark_completed, package_root, run_checked,
-    sha256, completed, tree_manifest, write_or_check_json
+    sha256, completed, tree_manifest, write_or_check_json, ensure_initial_weights
 )
 
 
@@ -152,7 +152,7 @@ def main() -> int:
         tree_manifest(work / "dataset", include_top_dirs={"images", "labels"}),
         "CitDet tree-grouped 图片/标签输入哈希清单",
     )
-    base_model = pkg / "assets" / "yolov8n.pt"
+    base_model = ensure_initial_weights(output / "assets" / "yolov8n.pt")
 
     # Freeze positive tiles once using the original seed-42 sampling. Both new
     # tile-route seeds reuse this same cached tile set; model/training RNG varies.

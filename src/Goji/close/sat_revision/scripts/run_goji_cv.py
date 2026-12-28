@@ -13,7 +13,8 @@ from typing import Any
 
 from common import (
     completion_signature, json_read, json_write, mark_completed, package_root,
-    run_checked, sha256, completed, tree_manifest, write_or_check_json
+    run_checked, sha256, completed, tree_manifest, write_or_check_json,
+    ensure_initial_weights
 )
 
 
@@ -457,15 +458,13 @@ def main() -> int:
     if not a.output_dir:
         ap.error("--output-dir is required unless --validate-only is set")
     output = Path(a.output_dir).expanduser().resolve()
-    fold_plan_hash = sha256(plan_path)
-    data_split_hash = sha256(data_root / "splits" / "dataset_split_by_class.json")
+    base_model = ensure_initial_weights(output / "assets" / "yolov8n.pt")
     work_root = output / "goji_cv"
     results_root = work_root / "results"
     logs_root = work_root / "logs"
     results_root.mkdir(parents=True, exist_ok=True)
     state_path = work_root / "state.json"
     state = json_read(state_path) if state_path.exists() else {}
-    base_model = pkg / "assets" / "yolov8n.pt"
     fold_results = []
 
     for fold_no in range(1, 6):

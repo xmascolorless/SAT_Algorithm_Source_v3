@@ -17,6 +17,34 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def ensure_initial_weights(path: Path) -> Path:
+    """Download the pinned Ultralytics YOLOv8n release asset when absent."""
+    path = path.expanduser().resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_file():
+        return path
+    try:
+        from ultralytics.utils.downloads import attempt_download_asset
+
+        resolved = Path(
+            attempt_download_asset(
+                path, repo="ultralytics/assets", release="v8.4.0"
+            )
+        ).expanduser().resolve()
+    except Exception as exc:
+        raise RuntimeError(
+            "The initial YOLOv8n weights are missing and could not be downloaded "
+            "from the Ultralytics v8.4.0 release. Check network access, or place "
+            "the authorized yolov8n.pt file at the requested output directory's "
+            "assets/yolov8n.pt path."
+        ) from exc
+    if not resolved.is_file():
+        raise FileNotFoundError(
+            f"Ultralytics did not provide the expected initial weights: {resolved}"
+        )
+    return resolved
+
+
 def json_read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
