@@ -8,7 +8,7 @@ from pathlib import Path
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp")
 EXPECTED_SOURCE_MANIFEST_SHA256 = (
-    "215ef2b773b50edff92584fa472268ed69a4554e31c0d1314702b136d264e8ad"
+    "ba4d0b48deb6bc739515c49f0063899494a29afefb0419876adabf34d304cc5f"
 )
 EXPECTED = {
     "close": {"train": 80, "val": 21, "test": 14},
