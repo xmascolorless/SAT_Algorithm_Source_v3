@@ -1,47 +1,44 @@
 {
-  "analysis_id": "SAT-GOJI-CV-CAL-SENSITIVITY-20261226-v1",
-  "scope": "Descriptive fold-wise validation-calibration sensitivity on existing close-range Goji OOF counts; no training or inference.",
-  "formula": {
-    "threshold": "Each route/fold uses the threshold recorded in goji_threshold_transfer_by_fold.csv.",
-    "factor": "sum(validation GT counts) / sum(thresholded validation predictions) within route and fold.",
-    "application": "Multiply each held-out OOF predicted count by the factor from its corresponding route/fold.",
-    "image_set_error": "100 * (sum(predicted counts) - sum(GT counts)) / sum(GT counts); MAPE is the mean absolute image-set error over sampled subsets."
+  "analysis_id": "goji-close-oof-validation-calibration-2026-12-29",
+  "scope": "Descriptive fold-wise validation-calibration analysis of the five-fold close-range Goji evaluation.",
+  "training_and_inference_code_commit": "773e7262b12de8fe52e31482f08405107be14a83",
+  "dataset": {
+    "source": "Mendeley Data v2",
+    "doi": "10.17632/v769gwmvdw.2",
+    "evaluation_pool": "115 close-range Goji images",
+    "outer_folds": 5,
+    "images_per_fold": 23
   },
-  "resampling": {
-    "pool": "115 unique close-range Goji out-of-fold images",
+  "routes": [
+    "whole2048",
+    "tile1024"
+  ],
+  "calibration": {
+    "threshold": "The threshold for each route and fold is the threshold recorded with that fold's held-out predictions.",
+    "factor": "Within each route and fold, sum of validation GT counts divided by the sum of thresholded validation predictions.",
+    "application": "The fold-specific factor is applied only to predictions for that fold's held-out images."
+  },
+  "image_set_analysis": {
     "draws_per_k": 3000,
-    "k": [
+    "k_images": [
       4,
       8,
       10
     ],
     "seed": 20261223,
-    "rng": "numpy.random.default_rng",
-    "without_replacement_within_subset": true,
-    "same_draws_for_both_routes_and_calibration_states": true,
-    "draw_rosters_saved": "Evidence/paired_subset_draws.csv",
-    "source_row_order": "goji_oof_counts_whole2048.csv order from returned archive"
+    "sampling": "Sampling without replacement within each image subset.",
+    "pairing": "The same saved image subsets are used for both routes and both calibration states.",
+    "reported_error": "100 times the absolute difference between summed predictions and summed GT counts, divided by summed GT counts.",
+    "interpretation": "The draws are overlapping image subsets from one evaluation pool; they are descriptive summaries, not independent field samples or confidence intervals."
   },
-  "source_volumes": [
-    {
-      "file": "results_part_157_of_158-5657f019da718ae8.zip",
-      "bytes": 20669582,
-      "sha256": "7383057986e158f8ab503609d9109ad2a64b34190a5892bea1f02db1eb1351d6"
-    },
-    {
-      "file": "results_part_158_of_158-95b385ce7092c239.zip",
-      "bytes": 3619305,
-      "sha256": "d529d0a128b1a7e3127314586f55f0907728f5bfccbaa941dc0614564607b61a"
-    }
+  "released_inputs": [
+    "validation/table_a2_reanalysis/input/goji_oof_counts_whole2048.csv",
+    "validation/table_a2_reanalysis/input/goji_oof_counts_tile1024.csv",
+    "paper_reconstruction/results/calibration/fold_validation_calibration_factors.csv",
+    "paper_reconstruction/results/calibration/paired_subset_draws.csv"
   ],
-  "validation": {
-    "folds": 5,
-    "routes": [
-      "whole2048",
-      "tile1024"
-    ],
-    "test_reconstruction_mismatches": 0,
-    "validation_mape_match_tolerance_abs": 1e-05,
-    "grouping_caveat": "The returned fold manifests list image-level membership but do not state a near-duplicate/acquisition group-preserving rule."
-  }
+  "rebuild_commands": [
+    "python paper_reconstruction/results/calibration/rebuild_calibration_inputs.py",
+    "python paper_reconstruction/results/calibration/recompute_image_set_calibration.py"
+  ]
 }

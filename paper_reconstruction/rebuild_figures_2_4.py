@@ -68,19 +68,24 @@ def plot_matrix(
     matrix: np.ndarray,
     x_labels: list[str],
     y_labels: list[str],
-    title: str,
     output: Path,
     bold_cells: set[tuple[int, int]],
+    *,
+    x_axis_label: str,
+    y_axis_label: str,
+    colorbar_label: str,
+    vmin: float,
+    vmax: float,
+    figsize: tuple[float, float],
 ) -> None:
     cmap = plt.get_cmap("viridis").copy()
     cmap.set_bad("white")
-    fig, ax = plt.subplots(figsize=(9.5, 5.8), constrained_layout=True)
-    image = ax.imshow(matrix, cmap=cmap, vmin=0.2, vmax=0.9, aspect="auto")
+    fig, ax = plt.subplots(figsize=figsize, constrained_layout=True)
+    image = ax.imshow(matrix, cmap=cmap, vmin=vmin, vmax=vmax, aspect="auto")
     ax.set_xticks(range(len(x_labels)), x_labels)
     ax.set_yticks(range(len(y_labels)), y_labels)
-    ax.set_xlabel("Inference regime", color=INK, fontsize=12)
-    ax.set_ylabel("Training regime", color=INK, fontsize=12)
-    ax.set_title(title, color=INK, fontsize=13, pad=12)
+    ax.set_xlabel(x_axis_label, color=INK, fontsize=12)
+    ax.set_ylabel(y_axis_label, color=INK, fontsize=12)
     ax.tick_params(labelsize=10, colors=INK)
     for spine in ax.spines.values():
         spine.set_color("#30343B")
@@ -101,7 +106,7 @@ def plot_matrix(
                     fontweight="bold" if (row, col) in bold_cells else "normal",
                 )
     colorbar = fig.colorbar(image, ax=ax, shrink=0.98)
-    colorbar.set_label("Pooled AP@0.5", color=INK, fontsize=11)
+    colorbar.set_label(colorbar_label, color=INK, fontsize=11)
     colorbar.ax.tick_params(colors=INK, labelsize=9)
     fig.savefig(output, dpi=300, facecolor="white", bbox_inches="tight")
     plt.close(fig)
@@ -136,9 +141,14 @@ def rebuild_figure2(root: Path, output: Path) -> list[dict[str, Any]]:
         matrix,
         ["direct\n640", "direct\n768", "direct\n1024", "tiled\n768", "tiled\n1024"],
         ["whole 640", "whole 768", "tiled 768", "tiled 1024"],
-        "Goji close-range test split: pooled AP@0.5",
         output / "Figure_2.png",
         {(0, 0), (1, 1), (2, 3), (3, 4)},
+        x_axis_label="Inference regime",
+        y_axis_label="Training regime",
+        colorbar_label="pooled AP@0.5",
+        vmin=0.2,
+        vmax=0.9,
+        figsize=(8.3, 5.5),
     )
     write_rows(
         output / "figure_2_rebuild_data.csv",
@@ -229,9 +239,14 @@ def rebuild_figure4(root: Path, output: Path) -> list[dict[str, Any]]:
         matrix,
         ["direct 640", "tiled 768"],
         ["whole 640", "tiled 768"],
-        "CitDet test split: pooled AP@0.5",
         output / "Figure_4.png",
         {(0, 0), (1, 1)},
+        x_axis_label="Inference",
+        y_axis_label="Training",
+        colorbar_label="pooled AP@0.5",
+        vmin=0.3,
+        vmax=0.9,
+        figsize=(9.7, 5.5),
     )
     write_rows(
         output / "figure_4_rebuild_data.csv",

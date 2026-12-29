@@ -32,20 +32,20 @@
   "n_mult_image_components_in_oof": 2,
   "point_estimates": {
     "whole": {
-      "slope": 0.9053071058977757,
-      "intercept": 12.468074155258279,
-      "Q1": 3.911111111111111,
-      "Q2": -1.3399813025864755,
-      "Q3": -1.8756895917616772,
-      "Q4": -4.327653112873292
+      "slope": 0.8968160151799667,
+      "intercept": 12.647450919287337,
+      "Q1": 3.3777777777777778,
+      "Q2": -1.5892801495793083,
+      "Q3": -2.831923501287238,
+      "Q4": -5.145942297958495
     },
     "tiled": {
-      "slope": 0.8439383809191705,
-      "intercept": 19.39990064558276,
-      "Q1": 17.866666666666667,
-      "Q2": 0.9037083203490184,
-      "Q3": -4.891504229496138,
-      "Q4": -9.347055846127889
+      "slope": 0.845841994812446,
+      "intercept": 20.207139305965597,
+      "Q1": 18.57777777777778,
+      "Q2": 1.5581177937052042,
+      "Q3": -3.512320706141964,
+      "Q4": -9.093976716720094
     }
   },
   "bootstrap": {
@@ -57,8 +57,8 @@
     "same_cluster_unit_count_per_fold": true
   },
   "input_sha256": {
-    "goji_oof_counts_whole2048.csv": "c9d3e9f61d51ea498f293307bfa9e3cc955fc205d9a7fa56240de2764635e999",
-    "goji_oof_counts_tile1024.csv": "e132d5b8b8430516a3ce5dd15ee9e12fb748b79f72461e5c8c77ede2d1b1c49a",
+    "goji_oof_counts_whole2048.csv": "127e5a060cce9211ebd0511d9c9557cb5d4e57997c4c70795793a226489e19ff",
+    "goji_oof_counts_tile1024.csv": "6e8f0274196418f4a05c0dc03f0c8d3e100a58ee3a6099e20f83f69d04f67082",
     "near_dup_clusters.json": "f69a1d00bb54ca21f4bf3c7cee0cb30c09f43fc63ae4a7577f6790d371287c96",
     "folds_goji_close_v1.json": "f4d8366c216d6c5dbcb99c653253abbcdd0f29cb5db3ac55edeb97661ceb8496"
   },

@@ -25,6 +25,7 @@ Benchmark image files are not included. Obtain each dataset from its provider an
 | `src/MinneApple/v3/` | MinneApple tiling, training, validation-threshold selection and test evaluation |
 | `data/splits/` | Fixed Goji and CitDet partitions, Goji fold assignments, and MinneApple image rosters |
 | `validation/table_a2_reanalysis/` | Inputs and code for the 115-image Goji Table A2 reanalysis |
+| `paper_reconstruction/` | Archived result summaries, figure reconstruction scripts and table-input mapping |
 
 ## Software
 
@@ -226,13 +227,16 @@ The Table 6 image-set calibration summary is reaggregated from the released
 out-of-fold counts, validation-fitted factors and paired subset roster:
 
 ```bash
+python paper_reconstruction/results/calibration/rebuild_calibration_inputs.py
 python paper_reconstruction/results/calibration/recompute_image_set_calibration.py
 ```
 
-The source map identifies the archived inputs and analysis code for every
-manuscript table. These result files support inspection and recalculation of
-the reported analyses; the repository does not recreate the manuscript DOCX
-layout.
+The five-fold close-range Goji results and per-image counts correspond to
+training and inference performed with code commit
+`773e7262b12de8fe52e31482f08405107be14a83`. The source map identifies the
+archived inputs and analysis code for every manuscript table. These result
+files support inspection and recalculation of the reported analyses; the
+repository does not recreate the manuscript DOCX layout.
 
 ## License
 

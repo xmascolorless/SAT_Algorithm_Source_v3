@@ -29,9 +29,11 @@ python validation/goji_annotation_audit.py \
   --dataset-root <mendeley-v2-root>
 ```
 
-Appendix Table A2 is recalculated from the released 115-image out-of-fold
-counts, fold assignments and near-duplicate groups. The script writes
-`table_a2_recomputed.csv`, `bootstrap_replicates.csv` and
+The five-fold close-range Goji evaluation results are recorded in
+`results/records/goji_grouped_cv_summary.json`. Per-image held-out counts,
+fold assignments and near-duplicate groups are released in the Table A2 input
+directory. Appendix Table A2 is recalculated from those files; the script
+writes `table_a2_recomputed.csv`, `bootstrap_replicates.csv` and
 `table_a2_summary.json`:
 
 ```bash
@@ -39,16 +41,19 @@ python validation/table_a2_reanalysis/recompute_table_a2.py \
   --output-dir <work-dir>/table_a2
 ```
 
-Table 6 is reaggregated from the released out-of-fold counts, validation-fitted
-factors and paired subset roster:
+To reproduce Table 6, first rebuild fold-calibrated OOF counts from the raw
+predictions and validation-fitted factors, then reaggregate the frozen paired
+subset roster:
 
 ```bash
+python paper_reconstruction/results/calibration/rebuild_calibration_inputs.py
 python paper_reconstruction/results/calibration/recompute_image_set_calibration.py
 ```
 
-Both operations recalculate summaries from retained analysis inputs. The
-figure-rebuild command reads archived evaluation results; it does not train
-models or run inference.
+The second command writes `independent_reaggregation.csv` and `summary.json`.
+These analyses recalculate summaries from retained inputs. The figure-rebuild
+command reads archived evaluation results; it does not train models or run
+inference.
 
 ## Check the source map
 
