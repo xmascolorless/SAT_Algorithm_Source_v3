@@ -229,21 +229,61 @@ def link_or_copy(src: Path, dst: Path) -> None:
         shutil.copy2(src, dst)
 
 
+def _index_files_by_stem(directory: Path, suffixes: set[str], kind: str) -> dict[str, Path]:
+    if not directory.is_dir():
+        raise FileNotFoundError(f"Goji {kind} directory is missing: {directory}")
+    indexed: dict[str, Path] = {}
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in suffixes:
+            continue
+        if path.stem in indexed:
+            raise ValueError(
+                f"Duplicate Goji {kind} stem under {directory}: {path.stem}"
+            )
+        indexed[path.stem] = path
+    return indexed
+
+
+def _goji_source_indexes(data_root: Path) -> tuple[dict[str, Path], dict[str, Path], str]:
+    """Index raw or prepared Goji inputs by stem for fold staging."""
+    raw_images = data_root / "images"
+    raw_labels = data_root / "labels"
+    if raw_images.is_dir() and raw_labels.is_dir():
+        image_root, label_root, layout = raw_images, raw_labels, "raw"
+    else:
+        image_root = data_root / "close" / "images"
+        label_root = data_root / "close" / "labels"
+        layout = "prepared"
+    images = _index_files_by_stem(
+        image_root, {".jpg", ".jpeg", ".png", ".bmp"}, "image"
+    )
+    labels = _index_files_by_stem(label_root, {".txt"}, "label")
+    return images, labels, layout
+
+
 def prepare_fold_data(data_root: Path, work_root: Path, fold_no: int,
                       parts: dict[str, list[str]]) -> Path:
     stage = work_root / f"fold_{fold_no:02d}" / "dataset"
     split = {"close": {}, "wide": {"train": [], "val": [], "test": []}}
+    images_by_stem, labels_by_stem, source_layout = _goji_source_indexes(data_root)
     for part, names in parts.items():
         split["close"][part] = {"images": names}
         for name in names:
-            img_src = data_root / "images" / f"{name}.jpg"
-            lbl_src = data_root / "labels" / f"{name}.txt"
-            if not img_src.is_file() or not lbl_src.is_file():
-                raise FileNotFoundError(f"Goji 图像或标签缺失：{name}")
+            img_src = images_by_stem.get(name)
+            lbl_src = labels_by_stem.get(name)
+            if img_src is None or lbl_src is None:
+                missing = []
+                if img_src is None:
+                    missing.append("image")
+                if lbl_src is None:
+                    missing.append("label")
+                raise FileNotFoundError(
+                    f"Goji {source_layout} 数据中缺少 {','.join(missing)}：{name}"
+                )
             link_or_copy(img_src, stage / "close" / "images" / part / img_src.name)
             link_or_copy(lbl_src, stage / "close" / "labels" / part / lbl_src.name)
-        expected_images = {f"{name}.jpg" for name in names}
-        expected_labels = {f"{name}.txt" for name in names}
+        expected_images = {images_by_stem[name].name for name in names}
+        expected_labels = {labels_by_stem[name].name for name in names}
         actual_images = {p.name for p in (stage / "close" / "images" / part).glob("*") if p.is_file()}
         actual_labels = {p.name for p in (stage / "close" / "labels" / part).glob("*") if p.is_file()}
         if actual_images != expected_images or actual_labels != expected_labels:

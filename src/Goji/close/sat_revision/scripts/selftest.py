@@ -11,7 +11,9 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from run_nms_benchmark import cpu_greedy_nms, gpu_batched_nms
-from run_goji_cv import prepare_fold_data, validate_dataset_roster, validate_folds
+from run_goji_cv import (
+    partitions, prepare_fold_data, validate_dataset_roster, validate_folds,
+)
 from summarize_outputs import classify_paired_ap_differences
 from common_train import classify_checkpoint_state, inspect_run_state
 
@@ -71,7 +73,7 @@ def run_selftests() -> dict:
         data_root = root / "goji_input"
         (data_root / "images").mkdir(parents=True)
         (data_root / "labels").mkdir(parents=True)
-        (data_root / "images" / "synthetic.jpg").write_bytes(b"synthetic-image")
+        (data_root / "images" / "synthetic.jpeg").write_bytes(b"synthetic-image")
         (data_root / "labels" / "synthetic.txt").write_text(
             "0 0.5 0.5 0.1 0.1\n", encoding="utf-8"
         )
@@ -87,6 +89,8 @@ def run_selftests() -> dict:
               "Goji dataset manifest is at the runner's expected path")
         check((expected_fold / "fold_split.json").is_file(),
               "Goji fold split is at the runner's expected path")
+        check((stage / "close" / "images" / "train" / "synthetic.jpeg").is_file(),
+              "raw Goji staging preserves a supported non-JPG image extension")
         check(
             not (work_root / "goji_cv" / "fold_01" /
                  "dataset_inputs_manifest.json").exists(),
@@ -135,6 +139,79 @@ def run_selftests() -> dict:
             "data-roster check accepts the exact raw dataset pairs",
         )
 
+        prepared_root = root / "prepared_dataset"
+        split_copy = json.loads(
+            (expected_root / "dataset_split_by_class.json").read_text(encoding="utf-8")
+        )
+        (prepared_root / "splits").mkdir(parents=True)
+        shutil.copyfile(
+            expected_root / "dataset_split_by_class.json",
+            prepared_root / "splits" / "dataset_split_by_class.json",
+        )
+        shutil.copyfile(
+            expected_root / "near_dup_clusters.json",
+            prepared_root / "splits" / "near_dup_clusters.json",
+        )
+        (prepared_root / "split.json").write_text(
+            json.dumps(split_copy, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        for cls in ("close", "wide"):
+            for part in ("train", "val", "test"):
+                image_dir = prepared_root / cls / "images" / part
+                label_dir = prepared_root / cls / "labels" / part
+                image_dir.mkdir(parents=True, exist_ok=True)
+                label_dir.mkdir(parents=True, exist_ok=True)
+                for stem in split_copy[cls][part]["images"]:
+                    extension = (
+                        ".jpeg"
+                        if cls == "close" and part == "val"
+                        and stem == split_copy[cls][part]["images"][0]
+                        else ".jpg"
+                    )
+                    (image_dir / f"{stem}{extension}").write_bytes(
+                        f"synthetic-image:{cls}:{part}:{stem}".encode("utf-8")
+                    )
+                    (label_dir / f"{stem}.txt").write_text(
+                        "0 0.5 0.5 0.1 0.1\n", encoding="utf-8"
+                    )
+        prepared_plan, prepared_close = validate_folds(
+            prepared_root, expected_root / "folds_goji_close_v1.json"
+        )
+        prepared_summary = validate_dataset_roster(
+            prepared_root, expected_root / "dataset_split_by_class.json"
+        )
+        check(len(prepared_close) == 115, "prepared layout keeps the 115-image close roster")
+        check(len(prepared_plan["folds"]) == 5, "prepared layout accepts the frozen five folds")
+        check(
+            prepared_summary == {"layout": "prepared", "image_label_pairs": 160},
+            "data-roster check accepts all 160 prepared image/label pairs",
+        )
+        prepared_work = root / "prepared_return" / "goji_cv"
+        fold_one_parts = partitions(prepared_plan, 0)
+        prepared_stage = prepare_fold_data(
+            prepared_root, prepared_work, 1, fold_one_parts
+        )
+        for part, names in fold_one_parts.items():
+            image_dir = prepared_stage / "close" / "images" / part
+            label_dir = prepared_stage / "close" / "labels" / part
+            staged_image_stems = {path.stem for path in image_dir.iterdir() if path.is_file()}
+            staged_label_stems = {path.stem for path in label_dir.iterdir() if path.is_file()}
+            check(
+                staged_image_stems == set(names) and staged_label_stems == set(names),
+                f"prepared fold 1 {part} stages exactly the frozen image/label roster",
+            )
+        check(
+            (prepared_stage / "close" / "images" / "train"
+             / f"{split_copy['close']['val']['images'][0]}.jpeg").is_file()
+            or any(
+                path.name == f"{split_copy['close']['val']['images'][0]}.jpeg"
+                for path in (prepared_stage / "close" / "images").rglob("*")
+                if path.is_file()
+            ),
+            "prepared fold staging preserves source image extensions across splits",
+        )
+
     candidates = torch.tensor([
         [0, 0, 10, 10, 0.90, 0, 0],
         [1, 1, 9, 9, 0.80, 0, 1],
@@ -156,6 +233,7 @@ def run_selftests() -> dict:
         "goji_fold_staging": "PASS",
         "goji_fold_plan_validation": "PASS",
         "goji_dataset_roster_validation": "PASS",
+        "goji_prepared_layout_fold_staging": "PASS",
         "synthetic_nms": {
             "cpu_kept": sorted(cpu_keep),
             "gpu_kept": sorted(gpu_keep),
