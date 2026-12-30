@@ -7,6 +7,9 @@ These files provide the machine-readable per-image and per-detection results rep
 - `Supplementary_Data_S3_CitDet_per_image_counts.csv`: per-image validation and test counts for the six CitDet runs.
 - `Supplementary_Data_S4_CitDet_test_detection_records.csv`: retained test detections, confidence scores, and IoU-0.5 true-positive flags for the six CitDet runs.
 - `Supplementary_Data_S4_Readme.txt`: S4 column definitions, record ordering, and pooled-AP50 calculation notes.
+- `Supplementary_Data_S5_MinneApple_validation_per_image.csv`: reconstructed per-image validation counts for 21 MinneApple arm–seed runs (86 images per run).
+
+For S5, `ape_pct` is `100 × |pred_count − gt_count| / gt_count`. Average `ape_pct` within each run to recalculate its validation MAPE. The predictions were reconstructed from saved checkpoints using the archived validation split and run-specific confidence thresholds. They are validation diagnostics, not historical per-image predictions or held-out test results. For Table 5, the validation summary for each route is the mean ± sample standard deviation across its three seed-level MAPE values.
 
 ## Recalculate CitDet pooled AP50
 

@@ -1,4 +1,8 @@
 {
+  "dataset": "Goji close-range",
+  "analysis_seed": 42,
+  "scope": "Single-seed diagnostic for the fixed close-range split",
+  "delta_definition": "Tiled minus direct inference",
   "sets": {
     "test": {
       "n_images": 14,
@@ -64,5 +68,5 @@
       "macro": 0.7741
     }
   },
-  "note": "test 最密档更密（544–837 框/图）且切片略胜；val 最密档仅 505–550 框/图、切片打平，说明'密集档切片略胜'对数据集构成敏感，且随 NMS 阈值升高而消失。"
+  "note": "All values in this file are seed-42 diagnostics for the fixed Goji close-range split. They are distinct from the three-seed means reported in the manuscript."
 }
